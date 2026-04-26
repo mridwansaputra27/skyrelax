@@ -1,0 +1,564 @@
+.sky-bg {
+    --background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.overlay {
+    background: linear-gradient(180deg, rgba(15, 52, 96, 0.7) 0%, rgba(22, 33, 62, 0.8) 50%, rgba(26, 26, 46, 0.9) 100%);
+    min-height: 100%;
+    padding-bottom: 100px;
+}
+
+// Header
+.header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .subtitle {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 8px;
+    }
+}
+
+// Sections
+.section {
+    padding: 15px 20px;
+    h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fff;
+        margin: 0 0 15px 0;
+        text-align: center;
+    }
+}
+
+// Sound Grid
+.sound-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.sound-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    backdrop-filter: blur(10px);
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+    &.active {
+        background: rgba(99, 102, 241, 0.4);
+        border-color: #6366f1;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+    .sound-icon {
+        display: block;
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+    .sound-name {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 4px;
+    }
+    .sound-desc {
+        display: block;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+    .play-indicator {
+        display: block;
+        margin-top: 8px;
+        font-size: 12px;
+        color: #6366f1;
+        font-weight: 600;
+    }
+}
+
+// Timer
+.timer-display {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(10px);
+    .timer-time {
+        display: block;
+        font-size: 48px;
+        font-weight: 700;
+        color: #fff;
+        font-family: 'Courier New', monospace;
+    }
+    .timer-label {
+        display: block;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 5px;
+    }
+}
+
+.timer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.timer-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    &:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    &.active {
+        background: rgba(99, 102, 241, 0.5);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+}
+
+.stop-btn {
+    display: block;
+    width: 200px;
+    margin: 15px auto 0;
+    background: rgba(239, 68, 68, 0.6);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    &:hover {
+        background: rgba(239, 68, 68, 0.8);
+    }
+}
+
+// Quote
+.quote-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    p {
+        font-size: 16px;
+        color: #fff;
+        font-style: italic;
+        line-height: 1.6;
+        margin: 0 0 15px 0;
+    }
+    .refresh-btn {
+        background: rgba(99, 102, 241, 0.4);
+        border: none;
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-size: 12px;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        &:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+    }
+}
+
+// Now Playing
+.now-playing {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(99, 102, 241, 0.9);
+    border-radius: 30px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    span {
+        font-size: 14px;
+        color: #fff;
+        font-weight: 500;
+    }
+    .stop-btn-small {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        &:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 400px) {
+    .header h1 {
+        font-size: 28px;
+    }
+    .sound-grid {
+        grid-template-columns: 1fr;
+    }
+    .timer-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+}
+
+// ==================== SKY ANIMATIONS ====================
+// Day Mode - Blue Sky
+.sky-bg {
+    --background: linear-gradient(180deg, #87CEEB 0%, #4A90D9 50%, #6B8DD6 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background 1s ease;
+    &.night {
+        --background: linear-gradient(180deg, #0c1445 0%, #1a1a3e 40%, #0d1b2a 100%);
+        background: linear-gradient(180deg, #0c1445 0%, #1a1a3e 40%, #0d1b2a 100%);
+    }
+}
+
+// Sun (Day Mode)
+.sun {
+    position: fixed;
+    top: 30px;
+    left: 40px;
+    width: 80px;
+    height: 80px;
+    z-index: 1;
+    animation: sunPulse 4s ease-in-out infinite;
+}
+
+.sun-body {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 165, 0, 0.5), inset -5px -5px 15px rgba(255, 140, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.sun-rays {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    animation: sunRaysRotate 20s linear infinite;
+    z-index: 1;
+}
+
+@keyframes sunPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.9));
+    }
+}
+
+@keyframes sunRaysRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.overlay {
+    background: linear-gradient(180deg, rgba(135, 206, 235, 0.6) 0%, rgba(74, 144, 217, 0.7) 50%, rgba(107, 141, 214, 0.8) 100%);
+    min-height: 100%;
+    padding-bottom: 100px;
+    transition: background 1s ease;
+    &.night-overlay {
+        background: linear-gradient(180deg, rgba(12, 20, 69, 0.7) 0%, rgba(26, 26, 62, 0.8) 40%, rgba(13, 27, 42, 0.9) 100%);
+    }
+}
+
+// Theme Hint
+.theme-hint {
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+// Stars
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 1s ease;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+    box-shadow: 0 0 6px #fff, 0 0 10px #ffd700;
+    transition: all 0.5s ease;
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+// Moon
+.moon {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    width: 80px;
+    height: 80px;
+    z-index: 1;
+    animation: moonGlow 4s ease-in-out infinite;
+}
+
+.moon-body {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f5f5dc 0%, #e8e8c8 50%, #d4d4aa 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255, 250, 205, 0.6), 0 0 60px rgba(255, 250, 205, 0.3), inset -10px -10px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.moon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 250, 205, 0.2) 0%, transparent 70%);
+    z-index: 1;
+    animation: moonGlowPulse 4s ease-in-out infinite;
+}
+
+.moon-crater {
+    position: absolute;
+    background: rgba(180, 180, 150, 0.4);
+    border-radius: 50%;
+    &.cr-1 {
+        width: 15px;
+        height: 15px;
+        top: 20px;
+        left: 25px;
+    }
+    &.cr-2 {
+        width: 10px;
+        height: 10px;
+        top: 40px;
+        left: 45px;
+    }
+    &.cr-3 {
+        width: 8px;
+        height: 8px;
+        top: 55px;
+        left: 20px;
+    }
+    &.cr-4 {
+        width: 12px;
+        height: 12px;
+        top: 30px;
+        left: 50px;
+    }
+}
+
+@keyframes moonGlow {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(255, 250, 205, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(255, 250, 205, 0.8));
+    }
+}
+
+@keyframes moonGlowPulse {
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 1;
+    }
+}
+
+// Clouds
+.clouds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    animation: floatCloud linear infinite;
+}
+
+.cloud-body {
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 100%);
+    border-radius: 50px;
+    filter: blur(2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4), inset 0 -8px 15px rgba(200, 200, 220, 0.2);
+    position: relative;
+}
+
+.cloud-puff {
+    position: absolute;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+    border-radius: 50%;
+    filter: blur(2px);
+    &.puff-1 {
+        width: 50%;
+        height: 80%;
+        top: -30%;
+        left: 10%;
+        border-radius: 50%;
+    }
+    &.puff-2 {
+        width: 60%;
+        height: 90%;
+        top: -40%;
+        left: 30%;
+        border-radius: 50%;
+    }
+    &.puff-3 {
+        width: 45%;
+        height: 70%;
+        top: -25%;
+        right: 10%;
+        border-radius: 50%;
+    }
+}
+
+@keyframes floatCloud {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(calc(100vw + 200px));
+    }
+}
+
+// Header styling for night mode
+.header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    position: relative;
+    z-index: 10;
+    h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        transition: text-shadow 1s ease;
+    }
+    .subtitle {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 8px;
+    }
+}
+
+// Section styling
+.section {
+    padding: 15px 20px;
+    position: relative;
+    z-index: 10;
+    h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fff;
+        margin: 0 0 15px 0;
+        text-align: center;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+}

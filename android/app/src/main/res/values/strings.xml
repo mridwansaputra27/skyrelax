@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SkyRelax</string>
+    <string name="title_activity_main">SkyRelax</string>
+    <string name="package_name">io.skyrelax.app</string>
+    <string name="custom_url_scheme">io.skyrelax.app</string>
+</resources>

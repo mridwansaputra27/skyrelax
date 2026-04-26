@@ -1,0 +1,98 @@
+<ion-content [fullscreen]="true" class="sky-bg" [class.night]="currentTheme === 'night'" (click)="toggleTheme()">
+    <!-- Sun (Day Mode) -->
+    <div class="sun" *ngIf="currentTheme === 'day'">
+        <div class="sun-body"></div>
+        <div class="sun-rays"></div>
+    </div>
+
+    <!-- Clouds (Day Mode) -->
+    <div class="clouds-container" *ngIf="currentTheme === 'day'">
+        <div *ngFor="let cloud of clouds" class="cloud" [style.left.%]="cloud.x" [style.top.%]="cloud.y" [style.width.px]="cloud.size" [style.animation-duration.s]="cloud.speed" [style.animation-delay.s]="cloud.delay">
+            <div class="cloud-body"></div>
+            <div class="cloud-puff puff-1"></div>
+            <div class="cloud-puff puff-2"></div>
+            <div class="cloud-puff puff-3"></div>
+        </div>
+    </div>
+
+    <!-- Stars (Night Mode) -->
+    <div class="stars-container" *ngIf="currentTheme === 'night'">
+        <div *ngFor="let star of stars" class="star" [style.left.%]="star.x" [style.top.%]="star.y" [style.width.px]="star.size" [style.height.px]="star.size" [style.opacity]="star.opacity" [style.animation-delay.s]="star.delay">
+        </div>
+    </div>
+
+    <!-- Moon (Night Mode) -->
+    <div class="moon" *ngIf="currentTheme === 'night'">
+        <div class="moon-body"></div>
+        <div class="moon-crater cr-1"></div>
+        <div class="moon-crater cr-2"></div>
+        <div class="moon-crater cr-3"></div>
+        <div class="moon-crater cr-4"></div>
+        <div class="moon-glow"></div>
+    </div>
+
+    <div class="overlay" [class.night-overlay]="currentTheme === 'night'">
+        <!-- Theme Toggle Hint -->
+        <div class="theme-hint">
+            <span *ngIf="currentTheme === 'day'">☀️ Tap sky to change to night</span>
+            <span *ngIf="currentTheme === 'night'">🌙 Tap sky to change to day</span>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>☁️ Sky Relax</h1>
+            <p class="subtitle">Take a deep breath and relax</p>
+        </div>
+
+        <!-- Sound Cards -->
+        <div class="section">
+            <h2>🎵 Relax Sounds</h2>
+            <p class="section-note">pilih sound yang kamu suka.</p>
+            <div class="sound-grid">
+                <div *ngFor="let sound of sounds" class="sound-card" [class.selected]="isSelectedSound(sound.id)" (click)="selectSound(sound.id); $event.stopPropagation()">
+                    <span class="sound-icon">{{ sound.icon }}</span>
+                    <span class="sound-name">{{ sound.name }}</span>
+                    <span class="sound-desc">{{ sound.desc }}</span>
+                    <span class="sound-status" *ngIf="isSelectedSound(sound.id)">Selected</span>
+                    <button class="preview-btn" (click)="togglePreview(sound.id); $event.stopPropagation()">
+                        {{ isSoundPlaying(sound.id) ? 'Stop Preview' : 'Preview' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Section -->
+        <div class="section">
+            <h2>⏱️ Relax Timer</h2>
+            <p class="section-note" *ngIf="selectedSound">Sound selected: {{ getSoundName(selectedSound) }}</p>
+            <p class="section-note" *ngIf="!selectedSound">Belum memilih sound. Pilih sound dulu untuk otomatis diputar saat timer mulai.</p>
+            <div class="timer-display" *ngIf="isTimerRunning">
+                <span class="timer-time">{{ formatTime(remainingTime) }}</span>
+                <span class="timer-label">remaining</span>
+            </div>
+            <div class="timer-grid">
+                <button *ngFor="let min of timerOptions" class="timer-btn" [class.active]="isTimerRunning && timerMinutes === min" (click)="setTimer(min); $event.stopPropagation()">
+          {{ min }} min
+        </button>
+            </div>
+            <button class="stop-btn" *ngIf="isTimerRunning" (click)="setTimer(0); $event.stopPropagation()">
+        ⏹ Stop Timer
+      </button>
+        </div>
+
+        <!-- Quote Section -->
+        <div class="section">
+            <h2>💭 Daily Quote</h2>
+            <div class="quote-card">
+                <p>"{{ quote }}"</p>
+                <button class="refresh-btn" (click)="randomQuote(); $event.stopPropagation()">🔄 New Quote</button>
+            </div>
+        </div>
+
+        <!-- Now Playing -->
+        <div class="now-playing" *ngIf="isPlaying">
+            <span>🎧 Now Playing: {{ getSoundName(currentSound) }}</span>
+            <button class="stop-btn-small" (click)="stopAllSounds(); $event.stopPropagation()">⏹</button>
+        </div>
+    </div>
+</ion-content>
