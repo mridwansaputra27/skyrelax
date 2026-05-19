@@ -68,3 +68,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local build/signing secrets
+android/app/skyrelax-key.jks
+upload_certificate.pem

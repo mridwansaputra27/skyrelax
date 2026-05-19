@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.skyrelax.app',
+  appId: 'id.skyrelax.relax',
   appName: 'SkyRelax',
   webDir: 'www'
 };

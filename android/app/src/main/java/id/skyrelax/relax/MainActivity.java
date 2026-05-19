@@ -1,4 +1,4 @@
-package io.skyrelax.app;
+package id.skyrelax.relax;
 
 import com.getcapacitor.BridgeActivity;
 

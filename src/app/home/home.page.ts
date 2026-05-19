@@ -36,7 +36,7 @@ export class HomePage implements OnDestroy {
   timerMinutes = 0;
   remainingTime = 0;
   timerInterval: any;
-  audio: HTMLAudioElement = new Audio();
+  audio: HTMLAudioElement | null = null;
 
   clouds: SceneObject[] = [
     { x: 20, y: 15, size: 90, speed: 12, delay: 0 },
@@ -149,7 +149,11 @@ export class HomePage implements OnDestroy {
   }
 
   getAudioUrl(sound: Sound) {
-    return new URL(`assets/${sound.file}`, window.location.href).href;
+    if (/^https?:\/\//i.test(sound.file)) {
+      return sound.file;
+    }
+    const baseUri = document.baseURI || window.location.href;
+    return `${baseUri.replace(/\/$/, '')}/assets/${sound.file}`;
   }
 
   selectSound(id: string) {
@@ -178,24 +182,39 @@ export class HomePage implements OnDestroy {
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;
+      this.audio.src = '';
     }
 
     const url = this.getAudioUrl(sound);
-    this.audio = new Audio(url);
-    this.audio.loop = true;
+    const newAudio = document.createElement('audio');
+    newAudio.src = url;
+    newAudio.preload = 'auto';
+    newAudio.loop = true;
+    newAudio.volume = 0.8;
 
-    this.audio.play().then(() => {
-      this.currentSound = id;
-      this.isPlaying = true;
-    }).catch((error) => {
-      console.error('Audio gagal diputar:', error, 'src=', url);
-    });
+    this.audio = newAudio;
+
+    try {
+      this.audio.load();
+      this.audio.play().then(() => {
+        this.currentSound = id;
+        this.isPlaying = true;
+      }).catch((error) => {
+        console.error('Audio gagal diputar:', error, 'src=', url);
+      });
+    } catch (error) {
+      console.error('Gagal memulai audio:', error, 'src=', url);
+    }
   }
 
   stopAllSounds() {
     if (this.audio) {
-      this.audio.pause();
-      this.audio.currentTime = 0;
+      try {
+        this.audio.pause();
+        this.audio.currentTime = 0;
+      } catch (error) {
+        console.warn('Gagal menghentikan audio:', error);
+      }
     }
     this.currentSound = '';
     this.isPlaying = false;
